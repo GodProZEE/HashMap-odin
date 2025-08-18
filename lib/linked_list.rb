@@ -169,7 +169,7 @@ class LinkedList
     if index > size
       puts "Sorry, there's no value at that index"
     elsif index == size - 1 || index == size
-      pop
+      return pop
     elsif index.zero?
       @head = @head.next_node
     else
@@ -178,5 +178,17 @@ class LinkedList
     end
 
     self
+  end
+
+  def traverse
+    i = 0
+    current_node = @head
+    until current_node.nil?
+      i += 1
+      yield(current_node)
+      current_node = current_node.next_node
+    end
+
+    i
   end
 end
